@@ -17,7 +17,8 @@ CATALOG_CATEGORIES=(
 # Script definitions: id|category|path|label|default_on
 # Order in this array is execution order.
 CATALOG_SCRIPTS=(
-    "extra|base_os|os/extra.sh|OS tweaks (GNOME, lid, kernels)|1"
+    "extra|base_os|os/extra.sh|OS tweaks (GNOME, kernels)|1"
+    "awake|base_os|os/awake.sh|Keep PC awake (no lock, lid, suspend)|1"
     "shrink|base_os|os/shrink.sh|Shrink OS (remove bloat)|1"
     "hotkeys|base_os|os/hotkeys.sh|Custom keyboard shortcuts|1"
     "git|dev|dev/git.sh|Git setup|1"
