@@ -1,8 +1,10 @@
 # Prevent screen to lock
 gsettings set org.gnome.desktop.lockdown disable-lock-screen 'true'
-# Prevent closing lid to suspend
+# Let UPower report the lid, so GNOME can turn off the laptop panel when it
+# closes (suspend on lid close is disabled through logind below)
 if [ -f /etc/UPower/UPower.conf ]; then
-    sudo sed -i "/IgnoreLid=/c IgnoreLid=true" /etc/UPower/UPower.conf
+    sudo sed -i "/^IgnoreLid=/c IgnoreLid=false" /etc/UPower/UPower.conf
+    sudo systemctl try-restart upower
 fi
 
 # Use a logind drop-in (survives systemd updates and works regardless of
